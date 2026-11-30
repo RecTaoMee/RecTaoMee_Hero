@@ -26,6 +26,7 @@
 		<item name="勇士21" path="res/config/BattleMonsterTalk.xml" ver="20100601"/>
 		<item name="勇士22" path="res/config/bitmapSkeleton.xml" ver="20100601"/>
 		<item name="勇士23" path="res/config/GoldenArmorTowerConfig.xml" ver="20100601"/>
+		<item name="勇士24" path="res/config/GroupTips.xml" ver="20100601"/>
 	</Dll>
 	<Bean>
 		<!--=====================core=====================-->

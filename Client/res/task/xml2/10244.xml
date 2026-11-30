@@ -28,12 +28,28 @@
 				<Action Type="TALK">
 					<Msg NpcID="29" ImageID="1" Info="忍道就是忍者的信念，坚定的信念是变强的动力！" />
 					<Msg NpcID="29" ImageID="1" Info="既然你还没找到自己的忍道，请接受我的挑战，在战斗中寻找自己的忍道吧！" />
-					<Option Info="小甜的提示" NextStep="4" SkipTrigger="Y"/>					
-					<Option Info="来战"/>					
-					<Option Info="准备一下" NextStep="2"  />					
+					<!-- <Option Info="小甜的提示" NextStep="4" SkipTrigger="Y"/>					 -->
+					<Option Info="@blank"/>					
+					<!-- <Option Info="准备一下" NextStep="2"  />					 -->
 				</Action>
-                <Action Type="COMMAND" Command="BATTLE" Params="3606" />			
+                <Action Type="COMMAND" Command="BATTLE_PREPARE_PANEL" Params="3606,忍术的试炼Ⅵ" RightUp="Y" />			
     		</Event>
+
+			<Event ConditionType="OUT_FULL">            <!-- 第一次进对话 -->
+				<Action Type="TALK">
+					<Msg NpcID="29" ImageID="1" Info="忍道就是忍者的信念，坚定的信念是变强的动力！" />
+					<Msg NpcID="29" ImageID="1" Info="既然你还没找到自己的忍道，请接受我的挑战，在战斗中寻找自己的忍道吧！" />
+					<!-- <Option Info="小甜的提示" NextStep="4" SkipTrigger="Y"/>					 -->
+					<Option Info="@blank"/>					
+					<!-- <Option Info="准备一下" NextStep="2"  />					 -->
+				</Action>
+				<Action Type="COMMAND" Command="BATTLE_PREPARE_PANEL" Params="3606,忍术的试炼Ⅵ" RightUp="Y" />
+			</Event>
+
+			<Event ConditionType="OUT_OMITTED">         <!-- 第二次及以后 -->
+				<Action Type="COMMAND" Command="BATTLE_PREPARE_PANEL" Params="3606,忍术的试炼Ⅵ" RightUp="Y" />
+			</Event>
+
 		</Step>
 
   		<Step ID="4" ParentList="2" ParentCost="1" >

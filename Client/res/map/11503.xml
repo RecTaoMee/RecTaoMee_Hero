@@ -10,12 +10,14 @@
     <transport intPos="365,283">
         <node id="1" pos="1382,1006" targetMapId="21307" targetTransPortId="2"/>
         <node id="2" pos="365,283" targetMapId="11202" targetTransPortId=""/>
+        <node id="3" pos="221,509" targetMapId="11506" targetTransPortId="1"/>
     </transport>
     <object>
         <node id="1" type="TransPort" res="MC_door_0" transPortId="1"/>
+        <node id="2" type="TransPort" res="MC_door_2" transPortId="3"/>
     </object>
     <npc>
-        <node id="317" type="NPC" res="MC_natise" action="check_is_join_activity" needKind="level" need="22" needAction="1"/>
+        <node id="317" type="NPC" res="MC_natise" action="check_is_join_activity" needKind="level" need="22" needAction="68"/>
         <node id="310" type="NPC" res="MC_kuluking" action="10"/>
         <node id="60" type="NPC" res="MC_npc_60" action="20"/>
         <node id="309" type="NPC" res="MC_npc_309" action="50" needType="level_return,beastGroup,beastGroup" need="25,2908,2909" needAction="60,62,63"/>
@@ -25,14 +27,21 @@
 			<event type="a83" hit="FunctionHit" func="gotoAndStop" params="3"/>
 		</node>
 -->
+      <node id="5" type="NPC" res="MC_npc_997" url="res/task/swf2/task_39007_1.swf" level="contentLevel" position="-248,-193" link="item" action="" taskShowSteps="11023_2|3|4|5" />
+
 
     </npc>
     <actions>
-        <proAction npcID="317" id="1" type="0" answer="挑战低级难度$挑战中级难度$挑战高级难度$击败你的奖励$好的" to="a65$a66$a67$a6$o" colorID="1$1$1$1$0$0">
+        <proAction npcID="317" id="1" type="0" answer="@blank" to="a69" colorID="0">
             <des>
                 <![CDATA[1#很高兴又见到你，勇敢的未来勇士。如果想获得“织梦灵箔”就来挑战我吧！\n低级难度已完成%grpDayMax:3555%次，中级难度已完成%grpDayMax:3556%次。]]>
             </des>
         </proAction>
+        <!-- <proAction npcID="317" id="1" type="0" answer="挑战低级难度$挑战中级难度$挑战高级难度$击败你的奖励$好的" to="a65$a66$a67$a6$o" colorID="1$1$1$1$0$0">
+            <des>
+                <![CDATA[1#很高兴又见到你，勇敢的未来勇士。如果想获得“织梦灵箔”就来挑战我吧！\n低级难度已完成%grpDayMax:3555%次，中级难度已完成%grpDayMax:3556%次。]]>
+            </des>
+        </proAction> -->
         <proAction id="2" type="5" fightID="3557" />
         <proAction npcID="317" id="3" type="0" answer="好的" to="o" colorID="0">
             <des>
@@ -182,7 +191,9 @@
                 <![CDATA[1#确定挑战高级难度？]]>
             </des>
         </proAction>
-
+        <proAction id="68" type="11" action1="a1" action2="a69" />
+		<proAction id="69" type="10" groupIDList="3555 3556 3557" groupNameList="低级难度 中级难度 高级难度" />
+        
         <!-- 2023.03.10 19:49 时装副本 -->
         <proAction id="85" type="5" fightID="3555" />
         <proAction id="86" type="5" fightID="3556" />

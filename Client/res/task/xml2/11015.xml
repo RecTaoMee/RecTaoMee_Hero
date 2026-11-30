@@ -28,7 +28,7 @@
          <Event ConditionType="IN" Memo="收集100瓶至纯之水和50份橡木" TargetMap="11307" TargetObj="0" TargetName="收集100瓶至纯之水">
             <Action Type="COMMAND" Command="NOTHING" />
          </Event>
-         <Event ConditionType="OUT" Memo="收集100瓶至纯之水和50份橡木" TargetMap="11307" TargetObj="0" TargetName="收集100瓶至纯之水">
+         <Event ConditionType="OUT" Memo="收集100瓶至纯之水和50份橡木" TargetMap="11203" TargetObj="0" TargetName="采集t至纯之水t" TargetObjName="MC_collect_hand_15" TargetHighlight="1">
             <Trigger>
                <Item Type="NPC_OPTION" MapID="11307" ObjID="0" />
             </Trigger>
@@ -42,7 +42,7 @@
          <Event ConditionType="IN" Memo="收集100瓶至纯之水和50份橡木" TargetMap="11307" TargetObj="0" TargetName="收集50份橡木">
             <Action Type="COMMAND" Command="NOTHING" />
          </Event>
-         <Event ConditionType="OUT" Memo="收集100瓶至纯之水和50份橡木" TargetMap="11307" TargetObj="0" TargetName="收集50份橡木">
+         <Event ConditionType="OUT" Memo="收集100瓶至纯之水和50份橡木" TargetMap="21308" TargetObj="0" TargetName="采集t橡木t" TargetObjName="MC_collect_axe_14" TargetHighlight="1">
             <Trigger>
                <Item Type="NPC_OPTION" MapID="11307" ObjID="0" />
             </Trigger>

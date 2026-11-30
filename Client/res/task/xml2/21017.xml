@@ -24,7 +24,7 @@
 		
   		<Step ID="3" ParentList="2" ParentCost="1" >
 			<Condition>
-				<Skill ID="102" Times="5" />
+				<Skill ID="101" Times="5" />
 			</Condition>
     		<Event ConditionType="IN" Memo="达成目标，快回去找银魂·杰森老师吧！" TargetMap="11703" TargetObj="53" TargetName="和t银魂·杰森t对话">
   				<Trigger>

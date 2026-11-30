@@ -9,9 +9,9 @@
    <npc>
       <node id="3" type="NPC" res="MC_pet_3059" level="contentLevel" mapShowSteps="5|6" action="0" />
 
-      <node id="4" type="NPC" res="MC_pet_3057" url="res/task/swf2/map_31621_1.swf" level="contentLevel" position="170,404" link="item1" action="12" taskShowSteps="11021_1" />
-      <node id="5" type="NPC" res="MC_pet_3058" url="res/task/swf2/map_31621_1.swf" level="contentLevel" position="410,223" link="item2" action="13" taskShowSteps="11021_1" />
-      <node id="6" type="NPC" res="MC_pet_59" url="res/task/swf2/map_31621_1.swf" level="contentLevel" position="500,203" link="item3" action="14" taskShowSteps="11021_1" />
+      <node id="4" type="NPC" res="MC_pet_3057" url="res/task/swf2/map_31621_1.swf" level="contentLevel" position="170,404" link="item1" action="26" taskShowSteps="11021_1" />
+      <node id="5" type="NPC" res="MC_pet_3058" url="res/task/swf2/map_31621_1.swf" level="contentLevel" position="410,223" link="item2" action="26" taskShowSteps="11021_1" />
+      <node id="6" type="NPC" res="MC_pet_59" url="res/task/swf2/map_31621_1.swf" level="contentLevel" position="500,203" link="item3" action="26" taskShowSteps="11021_1" />
 
    </npc>
    <actions>
@@ -54,11 +54,16 @@
             <![CDATA[1#来了，鼹鼠。让吾见识下汝真正的力量吧。]]>
          </des>
       </proAction>
-      <proAction npcID="329" id="10" type="0"  answer="挑战$小甜的提示$奖励兑换$千风裁定者万岁！" to="a19$a15$a24$cancel_329" colorID="2$1$1$0">
+      <proAction npcID="329" id="10" type="0"  answer="@blank" to="a26" colorID="0">
          <des>
             <![CDATA[1#这次可不像上次那样轻松，稍有松懈便交出性命吧。]]>
          </des>
       </proAction>
+      <!-- <proAction npcID="329" id="10" type="0"  answer="挑战$小甜的提示$奖励兑换$千风裁定者万岁！" to="a19$a15$a24$cancel_329" colorID="2$1$1$0">
+         <des>
+            <![CDATA[1#这次可不像上次那样轻松，稍有松懈便交出性命吧。]]>
+         </des>
+      </proAction> -->
       <proAction npcID="329" id="11" type="0"  answer="挑战$究极挑战$小甜的提示$奖励兑换$千风裁定者万岁！" to="a19$a25$a15$a24$o" colorID="2$2$1$1$0">
          <des>
             <![CDATA[1#这次可不像上次那样轻松，稍有松懈便交出性命吧。]]>
@@ -105,7 +110,7 @@
             <![CDATA[1#htmlMode小甜的提示：单日最高挑战@cRed5@!cRed次、每次消耗@cRed125@!cRed精力]]>
          </des>
       </proAction>
-      <proAction npcID="400" id="25" type="0"  answer="挑战$离开" to="a23$o" colorID="0">
+      <proAction npcID="400" id="25" type="0"  answer="挑战$离开" to="a23$o" colorID="1$0">
          <des>
             <![CDATA[1#htmlMode小甜的提示：本挑战异常艰难（并未通过完整测试），意为给部分勇士挑战极限的途径，不是常规的获取奖励途径，请未来勇士慎重选择]]>
          </des>
@@ -123,6 +128,11 @@
             <![CDATA[1#……]]>
          </des>
       </proAction>
+
+		<proAction id="26" type="10" groupIDList="3630 3619 3620 3618" groupNameList="低难·迅猛龙蜥 中难·幻甲龙蜥 中难·灵圣龙蜥 高难·千风裁定者" />
+		<!-- <proAction id="26" type="10" groupIDList="3630 3619 3620 3618" groupNameList="低难（迅猛龙蜥） 中难（幻甲龙蜥） 中难（灵圣龙蜥） 高难（千风裁定者）" /> -->
+
+
 
    </actions>
 

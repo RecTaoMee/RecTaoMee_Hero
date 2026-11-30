@@ -1,0 +1,98 @@
+<!--灯塔外侧F-->
+<map name="aaa" type="0" comment="aaa" sound="BGM-021.mp3">
+	<transport intPos="580,1753">
+		<node id="1" pos="580,1753" targetMapId="11503" targetTransPortId="3" />
+	</transport>
+	<object>
+		<node id="1" type="TransPort" level="downLevel" res="MC_door_0" name="bbb" transPortId="1" regPoint="15,50" depth="auto" pos="0,0" tip="aaa" />
+	</object>
+	<npc>
+		<node id="60" type="NPC" res="MC_npc_60" url="res/task/swf2/task_11023_1.swf" level="contentLevel" position="846,1060" link="item1" taskShowSteps="11023_1|2|3|4|5|6|7|8|9|10|11|12"  action="" />
+		<node id="63" type="NPC" res="MC_npc_60_1" url="res/task/swf2/task_11023_1.swf" level="contentLevel" position="846,1060" link="item2" taskHideSteps="11023_1|2|3|4|5|6|7|8|9|10|11|12"  action="9" />
+		<node id="61" type="NPC" res="MC_npc_1100" walkPos="1532,481" action="2" />
+		<node id="62" type="NPC" res="MC_npc_1101" walkPos="1693,496" action="3" />
+	</npc>
+
+	<actions>
+		<proAction npcID="1100" id="2" type="0" answer="兑换【金色鸢尾花】$离开" to="f35$o" colorID="1$0">
+			<des>
+			<![CDATA[1#来了呀，尊敬的未来勇士。感谢你为【草木祭】所做出的贡献，现在我们来进行兑换环节吧!]]>
+		</des>
+		</proAction>
+		<proAction npcID="1101" id="3" type="0" answer="兑换【紫色鸢尾花】$离开" to="f36$o" colorID="1$0">
+			<des>
+			<![CDATA[1#来了呀，尊敬的未来勇士。感谢你为【草木祭】所做出的贡献，现在我们来进行兑换环节吧!]]>
+		</des>
+		</proAction>
+
+
+		<!-- 低难失败 -->
+		<proAction npcID="1100" id="4" type="0">
+			<des>
+				<![CDATA[1#哦吼吼，这个【@nick】就是逊啦!太差了啦!]]>
+			</des>
+			<answers>
+				<answer content="我手下留情了" to="o" colorID="0" />
+				<answer content="休息一下" to="o" colorID="0" />
+				<answer content="伤不起啊TT" to="o" colorID="0" />
+			</answers>
+		</proAction>
+
+		<!-- 低难首次胜利 -->
+		<proAction npcID="1100" id="5" type="0">
+			<des>
+				<![CDATA[1#真不愧是未来勇士，把鸢尾花喂的这么饱，真的好厉害噢～]]>
+			</des>
+			<answers>
+				<answer content="低调低调" to="lowLevelGrpWonChatDone" colorID="0" />
+				<answer content="不要迷恋我" to="lowLevelGrpWonChatDone" colorID="0" />
+				<answer content="尽情跳舞吧" to="lowLevelGrpWonChatDone" colorID="0" />
+			</answers>
+		</proAction>
+		<!-- 高难/限定失败 -->
+		<proAction npcID="60" id="6" type="0">
+			<des>
+				<![CDATA[1#啊?!就差那么一点点了，你是不是刚刚跟蜂皇打完太累了?!要不要休息一下，只是走一个形式你不要太过在意啦!><]]>
+			</des>
+			<answers>
+				<answer content="我还能再打!" to="o" colorID="0" />
+				<answer content="是这样…我先歇一下" to="o" colorID="0" />
+			</answers>
+		</proAction>
+		<!-- 高难/限定首次胜利 -->
+		<proAction npcID="60" id="7" type="0">
+			<des>
+				<![CDATA[1#嘿嘿，谢谢你厉害的小勇士。【@nick】你真的好厉害噢!＼(>o<)ノ$$]]>
+				<![CDATA[1#鸢尾花们的苏醒近在咫尺，方圆几百里的植物们都可以感受到浓烈的生命波动。黑水晶的影响正在不断地消散呢，真是太好啦!$$]]>
+				<![CDATA[1#再次感谢你，草系精灵将把【@nick】作为最尊贵的客人来招待!【草木祭】正式开始后一定要好好地玩耍哦！]]>
+			</des>
+			<answers>
+				<answer content="我很期待!" to="a8" colorID="0" />
+				<answer content="不要让我失望哦" to="a8" colorID="0" />
+				<answer content="(＊ﾟ◇ﾟ)" to="a8" colorID="0" />
+			</answers>
+		</proAction>
+
+		<proAction npcID="1066" id="8" type="0" puzzle="res/task/swf2/recallBg.swf" hideMap="1">
+			<des>
+				<![CDATA[1#没想到相隔千里，就能感受到那股令人作呕的生命能量。看来【草木祭】的前置仪式已经开启，【剧毒蜂皇】这个废物果然失败了。$$]]>
+				<![CDATA[1#但这终究只是亡羊补牢，失去了圣物的力量，你们还是无法与伊恩大人抗衡。$$]]>
+				<![CDATA[1#未来勇士【@nick】，果然是不容小觑的存在。在如此短暂的时间内，实力便突飞猛进。$$]]>
+				<![CDATA[1#作为一颗璞玉，似乎有点过于显眼了。不过无妨，即便未来勇士战胜了【莱托姆】，也在我的预料范围内。虽然少了一枚不错的棋子，但也收集了不少的能量作为储备。$$]]>
+				<![CDATA[1#正是因为你们精灵与摩尔被这些无聊的感情所驱使，才会被我利用。不论是那可笑的莱托姆，还是为了爱而追求永生的信徒。$$]]>
+				<![CDATA[1#特别是你，让娜。你是这些家伙中，最令人难以理解的存在。竟然甘愿牺牲自己的生命，来净化我所制造的瘟疫。$$]]>
+				<![CDATA[1#让娜啊，尔等所做之事终究是徒劳。牺牲自身性命换取众生安宁，这种愚蠢行径是得不到任何回报的。$$]]>
+				<![CDATA[1#若是你以为死后仍能妨碍我，那便是大错特错，你所做的一切都将化为泡影。我很期待看到，待你所珍视的一切被尽数摧毁，你会露出何等动人的表情。$$]]>
+				<![CDATA[1#动身吧，虽然我不会亲自出阵，但我会隔岸静观，好好欣赏草木祭奏出的悲鸣交响曲，还有那华丽的死亡之舞——]]>
+			</des>
+			<answers>
+				<answer content="@blank" to="highLevelGrpWonChatDone" colorID="0" />
+			</answers>
+		</proAction>
+
+		<proAction id="9" type="10" groupIDList="3644 3646" groupNameList="低级难度 高级难度" />
+		<!-- <proAction id="9" type="10" groupIDList="3644 3646 3645" groupNameList="低级难度 高级难度 限定难度" /> -->
+
+	</actions>
+
+</map>

@@ -1,4 +1,4 @@
-<Task ID="11005" Memo=" 万圣节已到，南瓜公爵已经出现在古迹坛，以便对其部队进行最后的强化，史诗战场，一场恶战在所难免！请尽快前往【王国军营】和妮娜汇合！" TargetMap="11222">  
+<Task ID="11004" Memo=" 万圣节已到，南瓜公爵已经出现在古迹坛，以便对其部队进行最后的强化，史诗战场，一场恶战在所难免！请尽快前往【王国军营】和妮娜汇合！" TargetMap="11222">  
 	<Procedure>   					
   		<Step ID="1" ParentList="0" ParentCost="0" >
     		<Event Memo=" 万圣节已到，南瓜公爵已经出现在古迹坛，以便对其部队进行最后的强化，史诗战场，一场恶战在所难免！请尽快前往【王国军营】和妮娜汇合！" TargetMap="11222" TargetObj="4" TargetName="和t妮娜t对话">
@@ -90,9 +90,23 @@
 					<Option Info="来战！" />
 					<Option Info="准备一下" NextStep="4" />	
 				</Action>
-				<Action Type="COMMAND" Command="BATTLE" Params="3512"/>	
+				<Action Type="COMMAND" Command="BATTLE_PREPARE_PANEL" Params="3512,右侧入口南瓜骑士" RightUp="Y" />	
 				
     		</Event>				  		
+
+			<Event ConditionType="OUT_FULL">            <!-- 第一次进对话 -->
+				<Action Type="TALK">
+					<Msg NpcID="1006" ImageID="1" Info="发现敌人，拦住他们！" />		
+					<Option Info="来战！" />
+					<Option Info="准备一下" NextStep="4" />	
+				</Action>
+				<Action Type="COMMAND" Command="BATTLE_PREPARE_PANEL" Params="3512,右侧入口南瓜骑士" RightUp="Y" />
+			</Event>
+
+			<Event ConditionType="OUT_OMITTED">         <!-- 第二次及以后 -->
+				<Action Type="COMMAND" Command="BATTLE_PREPARE_PANEL" Params="3512,右侧入口南瓜骑士" RightUp="Y" />
+			</Event>
+
 		</Step>		
 
   		<Step ID="5" ParentList="4" ParentCost="1" >				  		
@@ -137,8 +151,22 @@
 					<Option Info="来战！" />
 					<Option Info="准备一下" NextStep="6"/>
 				</Action>	
-				<Action Type="COMMAND" Command="BATTLE" Params="3513"/>	
+				<Action Type="COMMAND" Command="BATTLE_PREPARE_PANEL" Params="3513,南瓜小队长" RightUp="Y" />	
     		</Event>				  		
+
+			<Event ConditionType="OUT_FULL">            <!-- 第一次进对话 -->
+				<Action Type="TALK">
+					<Msg NpcID="1003" ImageID="1" Info="誓死守卫南瓜公爵大人！休想闯入祭坛！" />										
+					<Option Info="来战！" />
+					<Option Info="准备一下" NextStep="6"/>
+				</Action>	
+				<Action Type="COMMAND" Command="BATTLE_PREPARE_PANEL" Params="3513,南瓜小队长" RightUp="Y" />
+			</Event>
+
+			<Event ConditionType="OUT_OMITTED">         <!-- 第二次及以后 -->
+				<Action Type="COMMAND" Command="BATTLE_PREPARE_PANEL" Params="3513,南瓜小队长" RightUp="Y" />
+			</Event>
+
 		</Step>			
 
 
@@ -163,8 +191,22 @@
 					<Option Info="来战！" />
 					<Option Info="准备一下" NextStep="7"/>
 				</Action>		
-				<Action Type="COMMAND" Command="BATTLE" Params="3514"/>	
+				<Action Type="COMMAND" Command="BATTLE_PREPARE_PANEL" Params="3514,南瓜公爵" RightUp="Y" />	
     		</Event>				  		
+
+			<Event ConditionType="OUT_FULL">            <!-- 第一次进对话 -->
+				<Action Type="TALK">
+					<Msg NpcID="760" ImageID="1" Info="可恶，你居然突破了我的结界，不过，别高兴的太早，准备迎接我的愤怒吧！" />										
+					<Option Info="来战！" />
+					<Option Info="准备一下" NextStep="7"/>
+				</Action>		
+				<Action Type="COMMAND" Command="BATTLE_PREPARE_PANEL" Params="3514,南瓜公爵" RightUp="Y" />
+			</Event>
+
+			<Event ConditionType="OUT_OMITTED">         <!-- 第二次及以后 -->
+				<Action Type="COMMAND" Command="BATTLE_PREPARE_PANEL" Params="3514,南瓜公爵" RightUp="Y" />
+			</Event>
+
 		</Step>			
 
 		

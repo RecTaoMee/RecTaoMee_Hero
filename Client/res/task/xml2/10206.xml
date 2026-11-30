@@ -28,12 +28,28 @@
 				<Action Type="TALK">
 					<Msg NpcID="27" ImageID="1" Info="和导师对战可是协会学员必备课程之一，用来检验协会学员修习成果。" />
 					<Msg NpcID="27" ImageID="1" Info="魔法可不是轻易能够掌握的力量，让我见识一下你对魔法的理解到达了什么境界吧！" />
-					<Option Info="小甜的提示" NextStep="4" SkipTrigger="Y"/>					
-					<Option Info="来战"/>					
-					<Option Info="准备一下" NextStep="2"  />					
+					<!-- <Option Info="小甜的提示" NextStep="4" SkipTrigger="Y"/>					 -->
+					<Option Info="@blank"/>					
+					<!-- <Option Info="准备一下" NextStep="2"  />					 -->
 				</Action>
-                <Action Type="COMMAND" Command="BATTLE" Params="3602" />			
+                <Action Type="COMMAND" Command="BATTLE_PREPARE_PANEL" Params="3602,魔法的试炼Ⅱ" RightUp="Y" />			
     		</Event>
+
+			<Event ConditionType="OUT_FULL">            <!-- 第一次进对话 -->
+				<Action Type="TALK">
+					<Msg NpcID="27" ImageID="1" Info="和导师对战可是协会学员必备课程之一，用来检验协会学员修习成果。" />
+					<Msg NpcID="27" ImageID="1" Info="魔法可不是轻易能够掌握的力量，让我见识一下你对魔法的理解到达了什么境界吧！" />
+					<!-- <Option Info="小甜的提示" NextStep="4" SkipTrigger="Y"/>					 -->
+					<Option Info="@blank"/>					
+					<!-- <Option Info="准备一下" NextStep="2"  />					 -->
+				</Action>
+				<Action Type="COMMAND" Command="BATTLE_PREPARE_PANEL" Params="3602,魔法的试炼Ⅱ" RightUp="Y" />
+			</Event>
+
+			<Event ConditionType="OUT_OMITTED">         <!-- 第二次及以后 -->
+				<Action Type="COMMAND" Command="BATTLE_PREPARE_PANEL" Params="3602,魔法的试炼Ⅱ" RightUp="Y" />
+			</Event>
+
 		</Step>
 
   		<Step ID="4" ParentList="2" ParentCost="1" >

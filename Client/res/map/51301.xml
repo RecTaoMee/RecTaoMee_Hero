@@ -51,11 +51,16 @@
 				<![CDATA[1#听说尤利败在你的手上过，今天我就要替我们魔族的兄弟一雪前耻！！！就让我一起送你们上路吧！！]]>
 			</des>
 		</proAction>
-		<proAction npcID="106" id="8" type="0" answer="小甜的提示$我来清除附近爪牙！$我来掩护你！$助你拖住魔蛇！" to="a11$o$a9$a10" colorID="0$2$2$2">
+		<proAction npcID="106" id="8" type="0" answer="@blank" to="a13" colorID="0">
 			<des>
 				<![CDATA[3#快走，这里太危险了！这个家伙打不死的！！！只能拖延时间后将其封印！]]>
 			</des>
 		</proAction>
+		<!-- <proAction npcID="106" id="8" type="0" answer="小甜的提示$我来清除附近爪牙！$我来掩护你！$助你拖住魔蛇！" to="a11$o$a9$a10" colorID="0$2$2$2">
+			<des>
+				<![CDATA[3#快走，这里太危险了！这个家伙打不死的！！！只能拖延时间后将其封印！]]>
+			</des>
+		</proAction> -->
 		<proAction npcID="400" id="11" type="0" answer="@blank" to="a8" colorID="2">
 			<des>
 				<![CDATA[1#htmlMode巨岩魔蛇率领魔蛇爪牙在毁坏的勇士国度肆虐，副本中己方全员的恢复力将快速降低，@cRed魔蛇爪牙存在越多，巨岩魔蛇生存能力越强，反之则输出能力越强@!cRed，推荐留下1-2个魔蛇爪牙后单体集火巨岩魔蛇。$$]]>
@@ -66,7 +71,10 @@
       <proAction id="9" type="5" fightID="2621" to="" />
       <proAction id="10" type="5" fightID="2622" to="" />
          
-			
+		<proAction id="12" type="11" action1="a5" action2="a13" />
+		<proAction id="13" type="10" groupIDList="2620 2621 2622" groupNameList="清理附近爪牙 掩护路西欧 直面魔蛇" />
+
+
 
 	</actions>
 </map>

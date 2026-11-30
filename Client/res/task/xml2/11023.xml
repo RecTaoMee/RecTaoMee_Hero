@@ -1,0 +1,217 @@
+<!-- 草木祭（前夜） -->
+<Task ID="11015" Memo="c多修c正在勇士广场等着你，似乎有什么急事的样子，过去看看吧!" TargetMap="11202">
+    <Procedure>
+        <Step ID="1" ParentList="0" ParentCost="0">
+            <Event Memo="c多修c正在勇士广场等着你，似乎有什么急事的样子，过去看看吧!" TargetMap="11202" TargetObj="104"
+                TargetName="与t多修t对话">
+                <Trigger>
+                    <Item Type="NPC_OPTION" MapID="11202" ObjID="104" TaskOption="【草木祭（前夜）】" />
+                </Trigger>
+                <Action Type="TALK">
+                    <Msg NpcID="104" ImageID="1"
+                        Info="来了啊，【@nick】。刚刚收到来自【草木树海】的联络，【剧毒蜂皇】正在率领大军入侵此地，希望你可以前去支援。" />
+                    <Option Info="使命必达！" />
+                    <Option Info="好的(☉_☉)" />
+                    <Option Info="马上做好迎击准备" />
+                </Action>
+                <Action Type="COMMAND" Command="CHANGE_MAP" Params="11503,0" />
+            </Event>
+        </Step>
+
+        <Step ID="2" ParentList="1" ParentCost="1">
+            <Event Memo="已到达c草木树海c，与c剧毒蜂皇c对话" TargetMap="11503" TargetObj="5"
+                TargetName="与t剧毒蜂皇t对话">
+                <Trigger>
+                    <Item Type="NPC_OPTION" MapID="11503" ObjID="5" TaskOption="【草木祭（前夜）】" />
+                </Trigger>
+                <Action Type="TALK">
+                    <Msg NpcID="997" ImageID="1" Info="不要再挣扎了，老老实实带我去【金鸢庭院】，也许你还能少挨几下蜇!" />
+                    <Msg NpcID="60" ImageID="1" Info="【金鸢庭院】哪是你们这些坏蛋能去的地方，我不会让你们动【金色鸢尾花】的!" />
+                    <Msg NpcID="997" ImageID="1" Info="真是冥顽不灵的小姑娘，看来要让你尝尝我这针上的猛毒了!" />
+                    <Option Info="放开那个女孩!" SkipTrigger="Y" />
+                    <Option Info="住手!" SkipTrigger="Y" />
+                    <Option Info="勇士闪亮登场!" SkipTrigger="Y" />
+                </Action>
+
+            </Event>
+        </Step>
+        
+
+        <Step ID="3" ParentList="2" ParentCost="1">
+            <Condition>
+                <Battle ID="3647" Count="1" />
+            </Condition>
+            <Event ConditionType="IN" Memo="击败c剧毒蜂皇c" TargetMap="11503" TargetObj="5"
+                TargetName="击败t剧毒蜂皇t">
+                <Trigger>
+                    <Item Type="NPC_OPTION" MapID="11503" ObjID="5" TaskOption="【草木祭（前夜）】" />
+                </Trigger>
+                <Action Type="TALK">
+                    <Msg NpcID="997" ImageID="1" Info="…可恶的小摩尔，算你有点本事。本来还想趁【娜蒂斯】正在沉眠的时候毁掉【金鸢庭院】，居然被你坏了好事!" />
+                    <Option Info="手下败将而已" SkipTrigger="Y" />
+                    <Option Info="因为你太弱了" SkipTrigger="Y" />
+                    <Option Info="我才刚刚热身呢" SkipTrigger="Y" />
+                </Action>
+
+            </Event>
+            <Event ConditionType="OUT" Memo="击败c剧毒蜂皇c" TargetMap="11503" TargetObj="5"
+                TargetName="击败t剧毒蜂皇t">
+                <Trigger>
+                    <Item Type="NPC_OPTION" MapID="11503" ObjID="5" TaskOption="【草木祭（前夜）】" />
+                </Trigger>
+                <Action Type="TALK">
+                    <Msg NpcID="997" ImageID="1" Info="又是你，小摩尔。三番五次阻挠我们的计划!" />
+                    <Msg NpcID="997" ImageID="1" Info="好好看着吧，那位大人给予了我崭新的力量，你就等着挨针吧!" />
+                    <Option Info="看我掰断你的针!" />
+                    <Option Info="我晕针你等等" NextStep="3" />
+                </Action>
+                <Action Type="COMMAND" Command="BATTLE" Params="3647" />         <!-- 战斗1 -->
+            </Event>
+        </Step>
+
+
+        <Step ID="4" ParentList="3" ParentCost="1">
+            <Event Memo="击败c剧毒蜂皇c啦！与c剧毒蜂皇c对话" TargetMap="11503" TargetObj="5"
+                TargetName="与t剧毒蜂皇t对话">
+                <Trigger>
+                    <Item Type="NPC_OPTION" MapID="11503" ObjID="5" TaskOption="【草木祭（前夜）】" />
+                </Trigger>
+                <Action Type="TALK">
+                    <Msg NpcID="997" ImageID="1" Info="哼，不要太过得意。你已经被【里克】大人给盯上了，即便你再强大也不可能赢过他。" />
+                    <Option Info="好熟悉的名字" SkipTrigger="Y" />
+                    <Option Info="好像在哪里听过" SkipTrigger="Y" />
+                    <Option Info="剧毒魔王?!" SkipTrigger="Y" />
+                </Action>
+            </Event>
+        </Step>        
+
+        <Step ID="5" ParentList="4" ParentCost="1">
+            <Event Memo="击败c剧毒蜂皇c啦！与c剧毒蜂皇c对话" TargetMap="11503" TargetObj="5"
+                TargetName="与t剧毒蜂皇t对话">
+                <Trigger>
+                    <Item Type="NPC_OPTION" MapID="11503" ObjID="5" TaskOption="【草木祭（前夜）】" />
+                </Trigger>
+                <Action Type="TALK">
+                    <Msg NpcID="997" ImageID="1" Info="你就洗好脖子等着吧!被那位大人“特别关照”的话，可是会生不如死的!^^" />
+                    <Option Info="我才不害怕" SkipTrigger="Y" />
+                    <Option Info="魔王一样揍扁" SkipTrigger="Y" />
+                    <Option Info="死蜂不怕开水烫" SkipTrigger="Y" />
+                </Action>
+            </Event>
+        </Step>        
+
+        <Step ID="6" ParentList="5" ParentCost="1">
+            <Event Memo="击败c剧毒蜂皇c啦！与c娜莲c对话" TargetMap="11503" TargetObj="60"
+                TargetName="与t娜莲t对话">
+                <Trigger>
+                    <Item Type="NPC_OPTION" MapID="11503" ObjID="60" TaskOption="【草木祭（前夜）】" />
+                </Trigger>
+                <Action Type="TALK">
+                    <Msg NpcID="60" ImageID="1" Info="感谢你的帮助TT，未来勇士【@nick】。如果没有你的帮助，【剧毒蜂皇】真可能得逞了。【金色鸢尾花】若被破坏，今年的【草木祭】就泡汤了呀!" />
+                    <Option Info="草木祭?" SkipTrigger="Y" />
+                    <Option Info="金色鸢尾花?" SkipTrigger="Y" />
+                    <Option Info="我怎么听不懂" SkipTrigger="Y" />
+                </Action>
+            </Event>
+        </Step>        
+
+        <Step ID="7" ParentList="6" ParentCost="1">
+            <Event Memo="与c娜莲c对话，了解关于c草木祭c的情报" TargetMap="11503" TargetObj="60"
+                TargetName="与t娜莲t对话">
+                <Trigger>
+                    <Item Type="NPC_OPTION" MapID="11503" ObjID="60" TaskOption="【草木祭（前夜）】" />
+                </Trigger>
+                <Action Type="TALK">
+                    <Msg NpcID="60" ImageID="1" Info="啊!ヽ(ﾟДﾟ)ﾉ都还没有跟你介绍过噢。" />
+                    <Msg NpcID="60" ImageID="1" Info="在【草木树海】的深处有一片花田，里面种植着许多【金色鸢尾花】与【紫色鸢尾花】，鸢尾花拥有治愈伤痛、驱除一切黑暗与诅咒的力量。" />
+                    <Option Info="这么厉害" SkipTrigger="Y" />
+                    <Option Info="这个花是怎么来的?" SkipTrigger="Y" />
+                    <Option Info="有什么历史吗?" SkipTrigger="Y" />
+                </Action>
+            </Event>
+        </Step>        
+
+        <Step ID="8" ParentList="7" ParentCost="1">
+            <Event Memo="与c娜莲c对话，了解关于c草木祭c的情报" TargetMap="11503" TargetObj="60"
+                TargetName="与t娜莲t对话">
+                <Trigger>
+                    <Item Type="NPC_OPTION" MapID="11503" ObjID="60" TaskOption="【草木祭（前夜）】" />
+                </Trigger>
+                <Action Type="TALK">
+                    <Msg NpcID="60" ImageID="1" Info="请随我进入【金鸢庭院】参观吧，我将娓娓道来这段历史——" />
+                    <Option Info="@blank"/>
+                </Action>
+                <Action Type="COMMAND" Command="CHANGE_MAP" Params="11506,0" />
+            </Event>
+        </Step>       
+
+        <Step ID="9" ParentList="8" ParentCost="1">
+            <Event Memo="与c娜莲c对话，了解关于c草木祭c的情报" TargetMap="11506" TargetObj="60"
+                TargetName="与t娜莲t对话">
+                <Trigger>
+                    <Item Type="NPC_OPTION" MapID="11506" ObjID="60" TaskOption="【草木祭（前夜）】" />
+                </Trigger>
+                <Action Type="TALK">
+                    <Msg NpcID="60" ImageID="1" HideMap="1" Puzzle="res/task/swf2/task_11023_2.swf" Info="相传在很久以前，在神魔大战的时期，【剧毒魔王里克】用他恐怖的力量降下了一场史无前例的瘟疫。瘟疫瞬间席卷格历尔大陆，无数摩尔与精灵在这场灾难中殒命。" />
+                    <Msg NpcID="60" ImageID="1" HideMap="1" Puzzle="res/task/swf2/task_11023_3.swf" Info="这场瘟疫肆虐许久，哀鸿遍野，民不聊生。直到一名叫作让娜的传教士出现，她为逝去的生命而哀叹，并用自己的生命浇灌出了金色与紫色的鸢尾花，这种花凝聚出了最纯正的白魔法。" />
+                    <Msg NpcID="60" ImageID="1" HideMap="1" Puzzle="res/task/swf2/task_11023_3.swf" Info="她的牺牲感动了无数的草系精灵，他们自愿牺牲，陪同让娜化作了一朵又一朵的鸢尾花。那纯粹的生命之光净化了席卷大陆的瘟疫，将大陆的生灵从阴霾中拯救出来。" />
+                    <Msg NpcID="60" ImageID="1" HideMap="1" Puzzle="res/task/swf2/task_11023_3.swf" Info="为了纪念让娜和在这场灾难中牺牲的草系精灵们，我们在每年都会举办【草木祭】，以此铭记她们的功绩。" />
+                    <Option Info="原来是这样" SkipTrigger="Y" />
+                    <Option Info="我明白了" SkipTrigger="Y" />
+                    <Option Info="（沉默）" SkipTrigger="Y" />
+                </Action>
+            </Event>
+        </Step>     
+
+        <Step ID="10" ParentList="9" ParentCost="1">
+            <Event Memo="与c娜莲c对话，了解关于c草木祭c的情报" TargetMap="11506" TargetObj="60"
+                TargetName="与t娜莲t对话">
+                <Trigger>
+                    <Item Type="NPC_OPTION" MapID="11506" ObjID="60" TaskOption="【草木祭（前夜）】" />
+                </Trigger>
+                <Action Type="TALK">
+                    <Msg NpcID="60" ImageID="1" Info="对于剧毒魔王而言，鸢尾花是巨大的威胁。由于【生命之根】被破坏，黑暗的封印随之减弱——他的魔爪就趁机伸了过来。" />
+                    <Msg NpcID="60" ImageID="1" Info="我想他应该不会善罢甘休的，恐怕这次【剧毒蜂皇】只是前菜，看来我们得加紧做准备了。" />
+                    <Msg NpcID="60" ImageID="1" Info="小勇士【@nick】，我想正式邀请你参加我们举办的【草木祭】。在这个节日会有许多有趣的项目哦!" />
+                    <Msg NpcID="60" ImageID="1" Info="在草木祭期间，精灵们会吟唱咒语唤醒【鸢尾花】。花朵所散发出的能量将净化万物、治愈百病。但平日的【鸢尾花】仍处于沉睡状态，唯有战斗迸发的能量才能将其唤醒。" />
+                    <Option Info="（沉默）" SkipTrigger="Y" />
+                </Action>
+            </Event>
+        </Step>       
+
+        <Step ID="11" ParentList="10" ParentCost="1">
+            <Event Memo="与c娜莲c对话，了解关于c草木祭c的情报" TargetMap="11506" TargetObj="60"
+                TargetName="与t娜莲t对话">
+                <Trigger>
+                    <Item Type="NPC_OPTION" MapID="11506" ObjID="60" TaskOption="【草木祭（前夜）】" />
+                </Trigger>
+                <Action Type="TALK">
+                    <Msg NpcID="60" ImageID="1" Info="今天刚好是【草木祭】的前夜仪式，我们还差“亿点点”能量才能完成唤醒，小勇士你能帮帮忙吗QAQ。" />
+                    <Option Info="勉为其难答应你了" SkipTrigger="Y" />
+                    <Option Info="看起来很好玩的样子" SkipTrigger="Y" />
+                    <Option Info="好吧" SkipTrigger="Y" />
+                </Action>
+            </Event>
+        </Step>       
+
+        <Step ID="12" ParentList="11" ParentCost="1">
+            <Event Memo="与c娜莲c对话，了解关于c草木祭c的情报" TargetMap="11506" TargetObj="60"
+                TargetName="与t娜莲t对话">
+                <Trigger>
+                    <Item Type="NPC_OPTION" MapID="11506" ObjID="60" TaskOption="【草木祭（前夜）】" />
+                </Trigger>
+                <Action Type="TALK">
+                    <Msg NpcID="60" ImageID="1" Info="非常感谢你!!你进入花田与那些孩子们对战之后，残留的纯净能量将会汇入庭院的花苞之中，催生出崭新的【金色鸢尾花】和【紫色鸢尾花】。可以带着这些花来找我兑换不同的奖励哦，这也是仪式的一部分！" />
+                    <Msg NpcID="1100" ImageID="1" Info="哦吼吼，庆典前夜好期待!做好准备来跳舞了么～" />
+                    <Option Info="你也想起舞么" SkipTrigger="Y" />
+                    <Option Info="let's play!" SkipTrigger="Y" />
+                    <Option Info="等一会儿陪你跳" SkipTrigger="Y" />
+                </Action>
+            </Event>
+        </Step>       
+
+        
+
+
+    </Procedure>
+</Task>

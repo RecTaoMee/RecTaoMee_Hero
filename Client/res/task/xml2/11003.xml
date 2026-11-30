@@ -76,9 +76,23 @@
 					<Option Info="来战！" />
 					<Option Info="准备一下" NextStep="4" />	
 				</Action>
-				<Action Type="COMMAND" Command="BATTLE" Params="3508"/>	
+				<Action Type="COMMAND" Command="BATTLE_PREPARE_PANEL" Params="3508,南瓜骑士" RightUp="Y" />	
 				
     		</Event>				  		
+
+			<Event ConditionType="OUT_FULL">            <!-- 第一次进对话 -->
+				<Action Type="TALK">
+					<Msg NpcID="1000" ImageID="1" Info="休想阻止我们释放南瓜公爵大人。" />		
+					<Option Info="来战！" />
+					<Option Info="准备一下" NextStep="4" />	
+				</Action>
+				<Action Type="COMMAND" Command="BATTLE_PREPARE_PANEL" Params="3508,南瓜骑士" RightUp="Y" />
+			</Event>
+
+			<Event ConditionType="OUT_OMITTED">         <!-- 第二次及以后 -->
+				<Action Type="COMMAND" Command="BATTLE_PREPARE_PANEL" Params="3508,南瓜骑士" RightUp="Y" />
+			</Event>
+
 		</Step>		
   		<Step ID="5" ParentList="4" ParentCost="1" >				  		
     		<Event Memo="结界是按照风 火 水 地的顺序进行建立的，因此需要根据提示正确的选择破除顺序，然后破除结界" TargetMap="11223"  TargetName="想办法破除结界吧">
